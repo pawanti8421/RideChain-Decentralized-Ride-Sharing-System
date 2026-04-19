@@ -1,0 +1,230 @@
+.ride-request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  justify-content: space-around;
+}
+
+.step-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-family: 'Space Mono', monospace;
+  transition: all 0.2s;
+}
+
+.step-dot.active .step-num {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.step-dot.done .step-num {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.step-name {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.step-dot.active .step-name { color: var(--primary); }
+.step-dot.done  .step-name  { color: var(--accent); }
+
+/* Body Layout */
+.ride-request-body {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Map */
+.map-container {
+  position: relative;
+  height: 520px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.map-instruction {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: rgba(10,14,26,0.92);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+/* Sidebar */
+.location-display {
+  margin-bottom: 1.25rem;
+}
+
+.loc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.loc-dot { font-size: 0.9rem; line-height: 1.6; flex-shrink: 0; }
+.loc-dot.blue { color: var(--primary); }
+.loc-dot.red  { color: var(--danger); }
+
+.loc-line {
+  width: 2px; height: 24px;
+  background: var(--border-light);
+  margin: 4px 0 4px 0.4rem;
+}
+
+.loc-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.loc-value {
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Fare Box */
+.fare-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.fare-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.fare-total {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.fare-amount {
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+}
+
+.fare-note {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ── Search fields section ───────────────────────────────────── */
+.search-fields {
+  margin-bottom: 0.25rem;
+}
+
+/* Thin vertical connector between the two search boxes */
+.search-connector {
+  width: 2px;
+  height: 14px;
+  background: var(--border-light);
+  margin: 0 0 0.6rem 0.42rem; /* aligns under the dot */
+}
+
+/* "or click on the map" divider */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Map legend ──────────────────────────────────────────────── */
+.map-legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.sidebar-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+
+@media (max-width: 900px) {
+  .ride-request-body {
+    grid-template-columns: 1fr;
+  }
+  .map-container { height: 360px; }
+}

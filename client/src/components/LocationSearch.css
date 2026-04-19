@@ -1,0 +1,167 @@
+/* ── LocationSearch Component ─────────────────────────────────────── */
+
+.location-search {
+  position: relative;
+  width: 100%;
+}
+
+/* Input row */
+.ls-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ls-input-wrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Dot */
+.ls-dot {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.ls-dot--blue  { color: var(--primary); }
+.ls-dot--red   { color: var(--danger); }
+.ls-dot--green { color: var(--accent); }
+
+/* Text input — borderless inside wrapper */
+.ls-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.ls-input::placeholder { color: var(--text-dim); }
+.ls-input:disabled      { opacity: 0.5; cursor: not-allowed; }
+
+/* Spinner */
+.ls-spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Clear button */
+.ls-clear {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0 0.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.ls-clear:hover { color: var(--danger); }
+
+/* ── Dropdown ─────────────────────────────────────────────────────── */
+
+.ls-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0; right: 0;
+  z-index: 500;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  list-style: none;
+  padding: 0.35rem 0;
+  max-height: 260px;
+  overflow-y: auto;
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-light) transparent;
+}
+
+.ls-dropdown::-webkit-scrollbar       { width: 4px; }
+.ls-dropdown::-webkit-scrollbar-track { background: transparent; }
+.ls-dropdown::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+
+/* Each result row */
+.ls-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.ls-item:hover,
+.ls-item--active {
+  background: var(--primary-glow);
+}
+
+.ls-item-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ls-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0; /* allow text-overflow */
+}
+
+.ls-item-main {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-item-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Attribution footer */
+.ls-footer {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  margin-top: 0.25rem;
+  text-align: right;
+  list-style: none;
+}
+
+/* No-results box */
+.ls-no-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0; right: 0;
+  z-index: 500;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

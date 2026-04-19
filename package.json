@@ -1,0 +1,15 @@
+{
+  "name": "ride-share-root",
+  "version": "1.0.0",
+  "description": "Decentralized Ride-Sharing System — root workspace",
+  "private": true,
+  "scripts": {
+    "install:all": "cd blockchain && npm install && cd ../server && npm install && cd ../client && npm install",
+    "blockchain:node": "cd blockchain && npm run node",
+    "blockchain:compile": "cd blockchain && npm run compile",
+    "blockchain:deploy": "cd blockchain && npm run deploy:local",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "setup": "npm run install:all && npm run blockchain:compile"
+  }
+}
